@@ -1,4 +1,4 @@
-function isValidIP(value: string): boolean {
+export function isValidIP(value: string): boolean {
   const ipv4Regex =
     /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
   const ipv6Regex =
@@ -7,7 +7,7 @@ function isValidIP(value: string): boolean {
   return ipv4Regex.test(value) || ipv6Regex.test(value);
 }
 
-function isValidDomain(value: string): boolean {
+export function isValidDomain(value: string): boolean {
   const domainRegex =
     /^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/;
 

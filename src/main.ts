@@ -1,4 +1,5 @@
 import { fetchIpDetails } from '../services/apiService';
+import { isValidIP, isValidDomain } from '../utils/formValidation';
 
 let map: any = null;
 let marker: any = null;
@@ -75,6 +76,13 @@ document.getElementById('search-bar')?.addEventListener('submit', async (e) => {
   }
 
   if (!input) {
+    if (errorMessage) {
+      errorMessage.textContent = 'Please enter a valid IP address or Domain.';
+    }
+    return;
+  }
+
+  if (!isValidIP(input) && !isValidDomain(input)) {
     if (errorMessage) {
       errorMessage.textContent = 'Please enter a valid IP address or Domain.';
     }
