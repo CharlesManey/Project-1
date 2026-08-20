@@ -3,6 +3,7 @@ import { fetchIpDetails } from '../services/apiService';
 let map: any = null;
 let marker: any = null;
 
+
 function initMap(lat: number, lng: number) {
   const container = document.getElementById('map');
   
@@ -20,8 +21,16 @@ function initMap(lat: number, lng: number) {
     iconSize: [46, 56],
     iconAnchor: [23, 56]
   });
-  
+
   marker = L.marker([lat, lng], { icon }).addTo(map);
+  var popup = L.popup();
+  function onMapClick(e:any) {
+    popup
+        .setLatLng(e.latlng)
+        .setContent("Coordinates: " + e.latlng.toString())
+        .openOn(map);
+  }
+  map.on('click', onMapClick);
 }
 
 function updateUI(data: any) {
@@ -42,6 +51,15 @@ function updateUI(data: any) {
   map.setView(latLng, 16);
   marker?.setLatLng(latLng);
   map.invalidateSize();
+  marker.bindPopup(`Coordinates: ${[latLng]}`);
+  var popup = L.popup();
+  function onMapClick(e:any) {
+    popup
+        .setLatLng(e.latlng)
+        .setContent("Coordinates: " + e.latlng.toString())
+        .openOn(map);
+  }
+  map.on('click', onMapClick);
 }
 
 
@@ -50,16 +68,27 @@ document.getElementById('search-bar')?.addEventListener('submit', async (e) => {
   
   const input = (document.getElementById('search-input') as HTMLInputElement).value.trim();
   
-  if (!input) return;
+  const errorMessage = document.getElementById('search-error');
+
+  if (errorMessage) {
+    errorMessage.textContent = '';
+  }
+
+  if (!input) {
+    if (errorMessage) {
+      errorMessage.textContent = 'Please enter a valid IP address or Domain.';
+    }
+    return;
+  }
   
   const data = await fetchIpDetails(input);
 
   if (data) updateUI(data);
 });
 
-const data = await fetchIpDetails();
+  const data = await fetchIpDetails();
 
-if (data) updateUI(data);
+  if (data) updateUI(data);
 
 
 
