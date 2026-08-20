@@ -17,4 +17,4 @@ I added some basic form validation that wouldn't let the user enter a blank fiel
 I called my fetch function for the input and then if data was returned it called my updateUI function.
 I called these outside of the event listener as well to load the user's location on initial page load without passing input as a parameter.
 This was a challenging and fun experience! can't wait to see what react can do!
-- Charles Maney -
+-Charles Maney-
